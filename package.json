@@ -1,0 +1,16 @@
+{
+  "name": "meta-telegram-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Telegram landing page with admin panel and source-wise tracking.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

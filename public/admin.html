@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <section class="admin-header">
+        <div>
+          <p class="eyebrow">Admin Panel</p>
+          <h1>Landing Page Controls</h1>
+        </div>
+        <button id="logoutButton" class="secondary hidden">Logout</button>
+      </section>
+
+      <section id="loginCard" class="panel">
+        <h2>Login</h2>
+        <label>
+          Admin password
+          <input id="passwordInput" type="password" placeholder="Default: admin123" />
+        </label>
+        <button id="loginButton">Open Admin</button>
+        <p class="help">Default password <code>admin123</code> hai. Login ke baad niche Change Admin Password se badal sakte hain.</p>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <div class="grid">
+          <form id="settingsForm" class="panel">
+            <h2>Page Settings</h2>
+            <label>
+              Telegram channel link
+              <input id="telegramLink" type="url" placeholder="https://t.me/your_channel" required />
+            </label>
+            <label>
+              Headline
+              <input id="headlineInput" type="text" required />
+            </label>
+            <label>
+              Subheadline
+              <textarea id="subheadlineInput" rows="3" required></textarea>
+            </label>
+            <label>
+              Button text
+              <input id="buttonTextInput" type="text" required />
+            </label>
+            <button type="submit">Save Changes</button>
+            <p id="saveMessage" class="message"></p>
+          </form>
+
+          <section class="panel">
+            <div class="stats-title">
+              <h2>Traffic Stats</h2>
+              <button id="refreshButton" class="secondary">Refresh</button>
+            </div>
+            <div class="cards">
+              <div class="stat-card">
+                <span>Total Visits</span>
+                <strong id="totalVisits">0</strong>
+              </div>
+              <div class="stat-card">
+                <span>Total Clicks</span>
+                <strong id="totalClicks">0</strong>
+              </div>
+            </div>
+            <h3>Source Wise</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Visits</th>
+                  <th>Clicks</th>
+                </tr>
+              </thead>
+              <tbody id="sourceTable"></tbody>
+            </table>
+            <button id="resetButton" class="danger">Reset Stats</button>
+          </section>
+        </div>
+
+        <section class="panel">
+          <h2>Recent Activity</h2>
+          <div id="recentList" class="recent-list"></div>
+        </section>
+
+        <form id="passwordForm" class="panel">
+          <h2>Change Admin Password</h2>
+          <label>
+            Old password
+            <input id="oldPasswordInput" type="password" autocomplete="current-password" required />
+          </label>
+          <label>
+            New password
+            <input id="newPasswordInput" type="password" autocomplete="new-password" minlength="6" required />
+          </label>
+          <label>
+            Confirm new password
+            <input id="confirmPasswordInput" type="password" autocomplete="new-password" minlength="6" required />
+          </label>
+          <button type="submit">Change Password</button>
+          <p id="passwordMessage" class="message"></p>
+        </form>
+      </section>
+    </main>
+    <script src="/admin.js"></script>
+  </body>
+</html>
